@@ -320,6 +320,18 @@ hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", actio
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(fileManager))
 
 -- Screenshots
+hl.bind(
+	mainMod .. " + R",
+	hl.dsp.exec_cmd([[
+    if pgrep -x wf-recorder >/dev/null; then
+        pkill -INT -x wf-recorder
+    else
+        region="$(slurp)" && wf-recorder -g "$region" \
+            -f ~/Videos/recording-$(date +%Y-%m-%d_%H-%M-%S).mp4
+    fi
+]])
+)
+
 hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd("hyprshot -m window"))
 hl.bind("Print", hl.dsp.exec_cmd("hyprshot -m output"))
 hl.bind(mainMod .. " + SHIFT + Print", hl.dsp.exec_cmd("hyprshot -m region"))
