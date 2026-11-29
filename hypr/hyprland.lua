@@ -321,7 +321,7 @@ hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(fileManager))
 
 -- Screenshots
 hl.bind(
-	mainMod .. " + R",
+	mainMod .. " + ALT + Print",
 	hl.dsp.exec_cmd([[
     if pgrep -x wf-recorder >/dev/null; then
         pkill -INT -x wf-recorder
